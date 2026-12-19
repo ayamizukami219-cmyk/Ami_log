@@ -1,0 +1,42 @@
+package com.example.mypage.controller;
+
+import com.example.mypage.entity.Project;
+import com.example.mypage.service.ProjectService;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/**
+ * ログイン中の会員の作品情報を表示API。
+ */
+@RestController
+// このクラスの API はすべて /api/project から始まる。
+// 各メソッドの @GetMapping・@PostMapping には、その続きだけを書く
+@RequestMapping("/api/project")
+public class ProjectController {
+
+    private final ProjectService projectService;
+
+    public ProjectController(ProjectService projectService) {
+        this.projectService = projectService;
+    }
+
+    // GET /api/project
+    @GetMapping
+    public List<Project> show(@AuthenticationPrincipal UserDetails user) {
+        return projectService.getProjects(user.getUsername());
+    }
+}
+    // POST /api/member/update
+    // @Valid を付けると、MemberForm に書いたルール（@NotBlank など）で入力値をチェックする。
+    // ルールに違反していたら、このメソッドは呼ばれずに 400 エラーが返る
+//    @PostMapping("/update")
+//    public MemberResponse update(@AuthenticationPrincipal UserDetails user,
+//                                 @Valid @RequestBody MemberForm form) {
+//        return memberService.updateMemberInfo(user.getUsername(), form);
+//    }
+//}
