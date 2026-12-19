@@ -27,9 +27,10 @@ import lombok.Setter;
 @Setter
 public class Project {
 
+    /** 作品ID */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long project_id;
+    private Long projectId;
 
     /** 作品を登録した会員 */
     @ManyToOne(fetch = FetchType.LAZY)
@@ -42,7 +43,7 @@ public class Project {
 
 
     /** 作品画像 */
-    private String project_image;
+    private String projectImage;
 
 
     /** 使用材料 */
@@ -51,10 +52,10 @@ public class Project {
 
 
     /** 使用針 */
-    private String needle_type;
+    private String needleType;
 
     /** 使用針サイズ */
-    private String needle_size;
+    private String needleSize;
 
     /** 製作状況 */
     private String status;

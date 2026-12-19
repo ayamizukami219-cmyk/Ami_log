@@ -1,8 +1,12 @@
 package com.example.mypage.service;
 
 
+import java.time.LocalDateTime;
 import java.util.List;
 
+import com.example.mypage.dto.ProjectForm;
+import com.example.mypage.entity.Member;
+import com.example.mypage.repository.MemberRepository;
 import com.example.mypage.repository.ProjectRepository;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +19,12 @@ import com.example.mypage.entity.Project;
 public class ProjectService {
 
     private final ProjectRepository projectRepository;
+    private final MemberRepository memberRepository;
 
-    public ProjectService(ProjectRepository projectRepository) {
+    public ProjectService(ProjectRepository projectRepository,
+                          MemberRepository memberRepository) {
         this.projectRepository = projectRepository;
+        this.memberRepository = memberRepository;
     }
 
     /**
@@ -25,5 +32,37 @@ public class ProjectService {
      */
     public List<Project> getProjects(String loginId) {
         return projectRepository.findByMember_LoginId(loginId);
+    }
+
+    /**
+     * 新しい　作品を登録する
+     */
+    public Project createProject(String loginId, ProjectForm form) {
+        Member member = findMemberOrThrow(loginId);
+
+        Project project = new Project();
+        project.setMember(member);
+        project.setProjectName(form.projectName());
+        project.setMaterials(form.materials());
+        project.setNeedleType(form.needleType());
+        project.setNeedleSize(form.needleSize());
+        project.setStatus(form.status());
+        project.setNotes(form.notes());
+
+        LocalDateTime now = LocalDateTime.now();
+        project.setCreateDate(now);
+        project.setUpdateDate(now);
+
+        return projectRepository.save(project);
+    }
+
+    /**
+     * ログインIDで会員を探す
+     */
+    private Member findMemberOrThrow(String loginId) {
+        return memberRepository.findByLoginId(loginId)
+                .orElseThrow(()-> new IllegalStateException("会員が見つかりません: " + loginId));
+
+
     }
 }
