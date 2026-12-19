@@ -8,6 +8,7 @@ import com.example.mypage.dto.ProjectForm;
 import com.example.mypage.entity.Member;
 import com.example.mypage.repository.MemberRepository;
 import com.example.mypage.repository.ProjectRepository;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import com.example.mypage.entity.Project;
@@ -57,6 +58,22 @@ public class ProjectService {
         project.setUpdateDate(now);
 
         return projectRepository.save(project);
+    }
+    /**
+     * 登録済みの作品情報を編集する
+     */
+    public Project updateProject(long projectId, String loginId, ProjectForm form) {
+        Project project = getProject(projectId, loginId);
+        project.setProjectName(form.projectName());
+        project.setMaterials(form.materials());
+        project.setNeedleType(form.needleType());
+        project.setNeedleSize(form.needleSize());
+        project.setStatus(form.status());
+        project.setNotes(form.notes());
+        LocalDateTime now = LocalDateTime.now();
+        project.setUpdateDate(now);
+        return projectRepository.save(project);
+
     }
 
     /**
