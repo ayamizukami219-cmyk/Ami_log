@@ -26,6 +26,15 @@ public class ProjectController {
         this.projectService = projectService;
     }
 
+    //GET /api/project/{project_id}
+    //作品IDを指定して作品情報を取得する
+    @GetMapping("/{projectId}")
+    public ProjectResponse getProject(@PathVariable Long projectId,@AuthenticationPrincipal UserDetails user) {
+        Project project = projectService.getProject(
+                projectId, user.getUsername());
+        return ProjectResponse.from(project);
+    }
+
     // GET /api/project
     @GetMapping
     public List<ProjectResponse> show(@AuthenticationPrincipal UserDetails user) {
