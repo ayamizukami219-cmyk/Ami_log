@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import com.example.mypage.dto.ProjectResponse;
 
 import java.util.List;
 
@@ -27,17 +28,21 @@ public class ProjectController {
 
     // GET /api/project
     @GetMapping
-    public List<Project> show(@AuthenticationPrincipal UserDetails user) {
-        return projectService.getProjects(user.getUsername());
+    public List<ProjectResponse> show(@AuthenticationPrincipal UserDetails user) {
+        return projectService.getProjects(user.getUsername())
+                .stream()
+                .map(ProjectResponse::from)
+                .toList();
     }
+
     // POST /api/project
     //ログイン中の会員の作品を登録する
     @PostMapping
-    public Project create(
+    public ProjectResponse create(
             @AuthenticationPrincipal UserDetails user,
             @Valid @RequestBody ProjectForm form) {
-
-        return projectService.createProject(user.getUsername(), form);
+        Project project = projectService.createProject(user.getUsername(), form);
+        return ProjectResponse.from(project);
     }
 }
     // POST /api/member/update
