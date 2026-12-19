@@ -1,12 +1,12 @@
 package com.example.mypage.controller;
 
+import com.example.mypage.dto.ProjectForm;
 import com.example.mypage.entity.Project;
 import com.example.mypage.service.ProjectService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,6 +29,15 @@ public class ProjectController {
     @GetMapping
     public List<Project> show(@AuthenticationPrincipal UserDetails user) {
         return projectService.getProjects(user.getUsername());
+    }
+    // POST /api/project
+    //ログイン中の会員の作品を登録する
+    @PostMapping
+    public Project create(
+            @AuthenticationPrincipal UserDetails user,
+            @Valid @RequestBody ProjectForm form) {
+
+        return projectService.createProject(user.getUsername(), form);
     }
 }
     // POST /api/member/update
