@@ -33,7 +33,10 @@ public class ProjectService {
     public List<Project> getProjects(String loginId) {
         return projectRepository.findByMember_LoginId(loginId);
     }
-
+    public Project getProject(long projectId, String loginId){
+        return projectRepository.findByProjectIdAndMember_LoginId(projectId,loginId)
+                .orElseThrow(() ->new IllegalStateException("作品が見つかりません"));
+    }
     /**
      * 新しい　作品を登録する
      */
