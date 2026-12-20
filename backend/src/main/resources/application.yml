@@ -22,3 +22,9 @@ spring:
     # 画面（レスポンス）を返し終わるまで DB 接続を開いたままにする機能を止めます。
     # 推奨される設定で、false にしないと起動時に警告が出ます。
     open-in-view: false
+
+  #画像アップロード
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
