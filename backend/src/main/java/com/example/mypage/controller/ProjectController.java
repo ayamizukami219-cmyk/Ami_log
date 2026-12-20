@@ -1,7 +1,9 @@
 package com.example.mypage.controller;
 
 import com.example.mypage.dto.ProjectForm;
+import com.example.mypage.dto.ProjectImageResponse;
 import com.example.mypage.entity.Project;
+import com.example.mypage.service.ImageService;
 import com.example.mypage.service.ProjectService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -9,6 +11,9 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import com.example.mypage.dto.ProjectResponse;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 import java.util.List;
 
@@ -22,9 +27,11 @@ import java.util.List;
 public class ProjectController {
 
     private final ProjectService projectService;
+    private final ImageService imageService;
 
-    public ProjectController(ProjectService projectService) {
+    public ProjectController(ProjectService projectService, ImageService imageService) {
         this.projectService = projectService;
+        this.imageService = imageService;
     }
 
     //GET /api/project/{project_id}
@@ -77,6 +84,32 @@ public class ProjectController {
         projectService.deleteProject(projectId, user.getUsername());
     }
 
+    // POST /api/project/{project_id}/image
+    // 作品画像をアップロードする
+    @PostMapping("/{project_id}/image")
+    public ProjectImageResponse uploadImage(
+            @PathVariable("project_id") long projectId,
+            @AuthenticationPrincipal UserDetails user,
+            @RequestParam("project_image") MultipartFile file
+    ) throws IOException {
+
+        // ① ログイン中の会員が所有する作品か確認する
+        projectService.getProject(projectId, user.getUsername());
+
+        // ② 画像ファイルを保存する
+        String projectImage = imageService.saveImage(file);
+
+        // ③ 保存した画像の場所を作品情報に登録する
+        Project project = projectService.updateProjectImage(
+                projectId, user.getUsername(), projectImage);
+
+        // ④ 作品IDと画像の場所を返す
+        return new ProjectImageResponse(
+                project.getProjectId(),
+                project.getProjectImage()
+        );
+    }
+
 }
     // POST /api/member/update
     // @Valid を付けると、MemberForm に書いたルール（@NotBlank など）で入力値をチェックする。
@@ -86,4 +119,3 @@ public class ProjectController {
 //                                 @Valid @RequestBody MemberForm form) {
 //        return memberService.updateMemberInfo(user.getUsername(), form);
 //    }
-//}
