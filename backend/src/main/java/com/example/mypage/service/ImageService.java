@@ -1,7 +1,9 @@
 package com.example.mypage.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -19,35 +21,43 @@ public class ImageService {
 
         // ファイルが選択されていない場合はエラーにする
         if (file.isEmpty()) {
-            throw new IllegalArgumentException("画像ファイルが選択されていません");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "画像ファイルが選択されていません"
+            );
         }
         // 許可する画像形式
         String contentType = file.getContentType();
-
         if (!"image/jpeg".equals(contentType)
                 && !"image/png".equals(contentType)
                 && !"image/webp".equals(contentType)) {
-            throw new IllegalArgumentException("JPEG・PNG・WebP形式の画像を選択してください");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "JPEG・PNG・WebP形式の画像を選択してください"
+            );
+
         }
 
         // ファイル名が取得できない場合はエラーにする
         String originalFilename = file.getOriginalFilename();
-
         if (originalFilename == null || !originalFilename.contains(".")) {
-            throw new IllegalArgumentException("ファイル名が正しくありません");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "ファイル名が正しくありません"
+            );
         }
 
         // 許可する拡張子
         String extension = getExtension(originalFilename);
-
         if (!extension.equalsIgnoreCase(".jpg")
                 && !extension.equalsIgnoreCase(".jpeg")
                 && !extension.equalsIgnoreCase(".png")
                 && !extension.equalsIgnoreCase(".webp")) {
-            throw new IllegalArgumentException("対応していない画像形式です");
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "対応していない画像形式です"
+            );
         }
-
-
 
         // 保存先フォルダを作成する
         createUploadDirectory();
