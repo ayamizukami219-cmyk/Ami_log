@@ -75,6 +75,14 @@ public class ProjectService {
         return projectRepository.save(project);
 
     }
+    /**
+     * 登録済みの作品を削除する
+     */
+    public void deleteProject(long projectId, String loginId) {
+        Project project = getProject(projectId, loginId);
+
+        projectRepository.delete(project);
+    }
 
     /**
      * ログインIDで会員を探す
