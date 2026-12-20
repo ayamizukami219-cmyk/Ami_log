@@ -82,6 +82,16 @@ public class ProjectService {
 
         projectRepository.delete(project);
     }
+    /**
+     * 登録済みの作品に画像を設定する
+     */
+    public Project updateProjectImage(long projectId, String loginId, String projectImage) {
+        Project project = getProject(projectId, loginId);
+
+        project.setProjectImage(projectImage);
+
+        return projectRepository.save(project);
+    }
 
     /**
      * ログインIDで会員を探す
