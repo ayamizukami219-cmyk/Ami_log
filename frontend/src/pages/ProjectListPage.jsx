@@ -1,12 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import logo from "../assets/Ami_log-logo.jpg";
+import { getProjects } from "../api/project.js";
+import Header from "../components/Header.jsx";
 
 export default function ProjectListPage() {
   const navigate = useNavigate();
-  const [loginId, setLoginId] = useState("");
+  const [loginId] = useState("");
   const [projects, setProjects] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
+  useEffect(() => {
+    async function loadProjects() {
+      try {
+        const data = await getProjects();
+        setProjects(data);
+      } catch (error) {
+        if (error.status === 401) {
+          navigate("/login");
+        } else {
+          setErrorMessage("作品情報を取得できませんでした。");
+        }
+      }
+    }
+    loadProjects();
+  }, [navigate]);
 
   return (
     <>
@@ -17,6 +34,11 @@ export default function ProjectListPage() {
         </h1>
 
         {errorMessage && <p className="error">{errorMessage}</p>}
+        <ul>
+          {projects.map((project) => (
+            <li key={project.project_id}>{project.project_name}</li>
+          ))}
+        </ul>
 
         <button type="button">作品の追加</button>
       </main>
