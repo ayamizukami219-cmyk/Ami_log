@@ -8,7 +8,6 @@ import com.example.mypage.dto.ProjectForm;
 import com.example.mypage.entity.Member;
 import com.example.mypage.repository.MemberRepository;
 import com.example.mypage.repository.ProjectRepository;
-import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import com.example.mypage.entity.Project;
