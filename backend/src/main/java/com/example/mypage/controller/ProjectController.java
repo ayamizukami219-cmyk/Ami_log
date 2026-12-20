@@ -4,6 +4,7 @@ import com.example.mypage.dto.ProjectForm;
 import com.example.mypage.entity.Project;
 import com.example.mypage.service.ProjectService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
@@ -66,6 +67,14 @@ public class ProjectController {
                 projectId, user.getUsername(), form);
 
         return ProjectResponse.from(project);
+    }
+
+    //DELETE /api/project/{project_id}
+    //作品の削除
+    @DeleteMapping("/{project_id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProject(@PathVariable("project_id") long projectId, @AuthenticationPrincipal UserDetails user) {
+        projectService.deleteProject(projectId, user.getUsername());
     }
 
 }
