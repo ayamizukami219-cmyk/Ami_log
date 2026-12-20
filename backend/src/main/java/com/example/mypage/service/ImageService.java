@@ -21,19 +21,48 @@ public class ImageService {
         if (file.isEmpty()) {
             throw new IllegalArgumentException("画像ファイルが選択されていません");
         }
+        // 許可する画像形式
+        String contentType = file.getContentType();
+
+        if (!"image/jpeg".equals(contentType)
+                && !"image/png".equals(contentType)
+                && !"image/webp".equals(contentType)) {
+            throw new IllegalArgumentException("JPEG・PNG・WebP形式の画像を選択してください");
+        }
+
         // ファイル名が取得できない場合はエラーにする
         String originalFilename = file.getOriginalFilename();
 
         if (originalFilename == null || !originalFilename.contains(".")) {
             throw new IllegalArgumentException("ファイル名が正しくありません");
         }
+
+        // 許可する拡張子
+        String extension = getExtension(originalFilename);
+
+        if (!extension.equalsIgnoreCase(".jpg")
+                && !extension.equalsIgnoreCase(".jpeg")
+                && !extension.equalsIgnoreCase(".png")
+                && !extension.equalsIgnoreCase(".webp")) {
+            throw new IllegalArgumentException("対応していない画像形式です");
+        }
+
+
+
         // 保存先フォルダを作成する
         createUploadDirectory();
+
         // ファイル名が重複しないようにランダムな名前を作る
-        String fileName = UUID.randomUUID() + getExtension(originalFilename);
+        String fileName = UUID.randomUUID() + extension;
 
+        // 保存先とファイル名を組み合わせる
+        Path filePath = uploadDir.resolve(fileName);
 
-        return null;
+        // 画像ファイルを保存する
+        Files.copy(file.getInputStream(), filePath);
+
+        // ブラウザから画像を表示するためのパスを返す
+        return "/uploads/" + fileName;
     }
     private String getExtension(String fileName) {
         return fileName.substring(fileName.lastIndexOf("."));
