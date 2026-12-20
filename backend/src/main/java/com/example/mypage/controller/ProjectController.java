@@ -28,8 +28,8 @@ public class ProjectController {
 
     //GET /api/project/{project_id}
     //作品IDを指定して作品情報を取得する
-    @GetMapping("/{projectId}")
-    public ProjectResponse getProject(@PathVariable Long projectId,@AuthenticationPrincipal UserDetails user) {
+    @GetMapping("/{project_id}")
+    public ProjectResponse getProject(@PathVariable("project_id") Long projectId, @AuthenticationPrincipal UserDetails user) {
         Project project = projectService.getProject(
                 projectId, user.getUsername());
         return ProjectResponse.from(project);
@@ -53,6 +53,21 @@ public class ProjectController {
         Project project = projectService.createProject(user.getUsername(), form);
         return ProjectResponse.from(project);
     }
+
+    //PUT /api/project/{projectId}
+    //作品情報を編集する
+    @PutMapping("/{project_id}")
+    public ProjectResponse update(
+            @PathVariable("project_id") long projectId,
+            @AuthenticationPrincipal UserDetails user,
+            @Valid @RequestBody ProjectForm form) {
+
+        Project project = projectService.updateProject(
+                projectId, user.getUsername(), form);
+
+        return ProjectResponse.from(project);
+    }
+
 }
     // POST /api/member/update
     // @Valid を付けると、MemberForm に書いたルール（@NotBlank など）で入力値をチェックする。
