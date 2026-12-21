@@ -27,9 +27,17 @@ export default function ProjectCreatePage() {
       });
       navigate("/project");
     } catch (error) {
-      setErrorMessage(
-        "作品を登録できませんでした。入力情報を確認してください。",
-      );
+      console.error("作品登録エラー：", error);
+
+      if (error.status === 401) {
+        setErrorMessage("ログインが必要です。ログインしてください。");
+      } else if (error.status === 400) {
+        setErrorMessage("入力内容を確認してください。");
+      } else {
+        setErrorMessage(
+          "作品を登録できませんでした。時間をあけて再度お試しください。",
+        );
+      }
     }
   }
 
