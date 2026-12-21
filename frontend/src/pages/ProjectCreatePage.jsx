@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
+import { createProject } from "../api/project";
 
 export default function ProjectCreatePage() {
+  const navigate = useNavigate();
+  const [errorMessage, setErrorMessage] = useState("");
   const [projectName, setProjectName] = useState("");
   const [materials, setMaterials] = useState("");
   const [needleType, setNeedleType] = useState("");
@@ -8,10 +12,31 @@ export default function ProjectCreatePage() {
   const [status, setStatus] = useState("");
   const [notes, setNotes] = useState("");
 
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setErrorMessage("");
+
+    try {
+      await createProject({
+        project_name: projectName,
+        materials: materials,
+        needle_type: needleType,
+        needle_size: needleSize,
+        status: status,
+        notes: notes,
+      });
+      navigate("/project");
+    } catch (error) {
+      setErrorMessage(
+        "作品を登録できませんでした。入力情報を確認してください。",
+      );
+    }
+  }
+
   return (
     <main className="container">
       <h2>new</h2>
-      <form>
+      <form onSubmit={handleSubmit}>
         <label>
           作品名
           <input
@@ -23,7 +48,7 @@ export default function ProjectCreatePage() {
           />
         </label>
         <label>
-          使用毛糸/ロット/編み方など
+          使用毛糸/色番/ロット/編み方など
           <input
             value={materials}
             onChange={(event) => setMaterials(event.target.value)}
@@ -85,6 +110,8 @@ export default function ProjectCreatePage() {
             maxLength={300}
           />
         </label>
+        {errorMessage && <p className="error">{errorMessage}</p>}
+        <button type="submit">作品を登録する</button>
       </form>
     </main>
   );
