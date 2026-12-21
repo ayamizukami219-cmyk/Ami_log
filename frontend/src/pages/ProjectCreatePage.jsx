@@ -24,49 +24,51 @@ export default function ProjectCreatePage() {
         </label>
         <label>
           使用毛糸/ロット/編み方など
-          <select
+          <input
             value={materials}
             onChange={(event) => setMaterials(event.target.value)}
             maxLength={50}
-          />
+          ></input>
         </label>
         <label>
           使用針
           <select
             value={needleType}
             onChange={(event) => setNeedleType(event.target.value)}
-          />
-          <option value="">選択してください</option>
-          <option value="かぎ針">かぎ針</option>
-          <option value="棒針">棒針</option>
-          <option value="レース">レース針</option>
-          <option value="輪針">輪針</option>
+          >
+            <option value="">選択してください</option>
+            <option value="かぎ針">かぎ針</option>
+            <option value="棒針">棒針</option>
+            <option value="レース">レース針</option>
+            <option value="輪針">輪針</option>
+          </select>
         </label>
         <label>
           使用サイズ
           <select
             value={needleSize}
             onChange={(event) => setNeedleSize(event.target.value)}
-          />
-          <option value="">選択してください</option>
-          <option value="1">1号</option>
-          <option value="2">2号</option>
-          <option value="3">3号</option>
-          <option value="4">4号</option>
-          <option value="5">5号</option>
-          <option value="6">6号</option>
-          <option value="7">7号</option>
-          <option value="8">8号</option>
-          <option value="9">9号</option>
-          <option value="10">10号</option>
-          <option value="11">11号</option>
-          <option value="12">12号</option>
-          <option value="13">13号</option>
-          <option value="14">14号</option>
-          <option value="15">15号</option>
+          >
+            <option value="">選択してください</option>
+            <option value="1">1号</option>
+            <option value="2">2号</option>
+            <option value="3">3号</option>
+            <option value="4">4号</option>
+            <option value="5">5号</option>
+            <option value="6">6号</option>
+            <option value="7">7号</option>
+            <option value="8">8号</option>
+            <option value="9">9号</option>
+            <option value="10">10号</option>
+            <option value="11">11号</option>
+            <option value="12">12号</option>
+            <option value="13">13号</option>
+            <option value="14">14号</option>
+            <option value="15">15号</option>
+          </select>
         </label>
         <label>
-          status
+          ステータス
           <select
             value={status}
             onChange={(event) => setStatus(event.target.value)}
