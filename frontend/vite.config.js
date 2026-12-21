@@ -10,6 +10,8 @@ export default defineConfig({
     // ログインのセッションや CSRF トークンの Cookie をそのまま使える。
     proxy: {
       '/api': 'http://localhost:8080',
+      '/uploads': 'http://localhost:8080',
     },
   },
 })
+
