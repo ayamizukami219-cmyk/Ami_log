@@ -42,7 +42,18 @@ export default function ProjectListPage() {
                 type="button"
                 onClick={() => navigate(`/project/${project.project_id}`)}
               >
-                {project.project_name}
+                <>
+                  {project.project_image ? (
+                    <img
+                      src={project.project_image}
+                      alt={project.project_name}
+                      className="project-image"
+                    />
+                  ) : (
+                    <p>画像なし</p>
+                  )}
+                  {project.project_name}
+                </>
               </button>
             </li>
           ))}
@@ -53,7 +64,7 @@ export default function ProjectListPage() {
           className="image-button"
           onClick={() => navigate("/project/new")}
         >
-          <img src={newButton} alt="New project" />
+          <img src={newButton} alt="New project" className="new-button-image" />
         </button>
       </main>
     </>

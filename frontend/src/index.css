@@ -49,3 +49,20 @@ form input {
 .message {
   color: #060;
 }
+
+.project-image {
+  height: 200px;
+  width: 200px;
+  object-fit: cover;
+}
+
+.image-button{
+  border: none;
+  padding:0;
+  cursor: pointer;
+}
+
+.new-button-image {
+  height: 80px;
+  width: auto;
+}
