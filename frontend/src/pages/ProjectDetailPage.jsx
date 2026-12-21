@@ -28,7 +28,10 @@ export default function ProjectDetailPage() {
   return (
     <>
       <Header />
-      <main className="container"></main>
+      <main className="container">
+        {errorMessage && <p className="error">{errorMessage}</p>}
+        {project && <h3>{project.project_name}</h3>}
+      </main>
     </>
   );
 }

@@ -5,6 +5,11 @@ export function getProjects() {
   return apiGet("/api/project");
 }
 
+//指定した作品IDの詳細情報を取得する
+export function getProject(projectId) {
+  return apiGet(`/api/project/${projectId}`);
+}
+
 //新しい作品を登録する formは{project_name,materials,needle_type,needle_size,status,notes}
 export function createProject(form) {
   return apiPostJson("/api/project", form);
