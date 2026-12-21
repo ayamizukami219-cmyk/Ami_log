@@ -38,10 +38,17 @@ export default function ProjectDetailPage() {
         {project && project.project_image && (
           <img src={project.project_image} alt={project.project_name} />
         )}
-        <p>使用毛糸/色番/ロット/編み方など：{project.materials}</p>
-        <p>針の種類：{project.needle_type}</p>
-        <p>使用号数：{project.needle_size}</p>
-        <p>memo:{project.note}</p>
+        {project && (
+          <>
+            <p>使用毛糸/色番/ロット/編み方など：{project.materials}</p>
+            <p>針の種類：{project.needle_type}</p>
+            <p>使用号数：{project.needle_size}</p>
+            <p>memo:{project.notes}</p>
+            <button
+              onClick={() => navigate(`/project/${projectId}/edit`)}
+            ></button>
+          </>
+        )}
       </main>
     </>
   );
