@@ -41,7 +41,11 @@ export default function ProjectListPage() {
           ))}
         </ul>
 
-        <button type="button" className="image-button">
+        <button
+          type="button"
+          className="image-button"
+          onClick={() => navigate("/project/new")}
+        >
           <img src={newButton} alt="New project" />
         </button>
       </main>
