@@ -11,6 +11,7 @@ export default function ProjectCreatePage() {
   const [needleSize, setNeedleSize] = useState("");
   const [status, setStatus] = useState("");
   const [notes, setNotes] = useState("");
+  const [projectImage, setProjectImage] = useState("");
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -53,6 +54,13 @@ export default function ProjectCreatePage() {
             onChange={(event) => setProjectName(event.target.value)}
             required
             maxLength={20}
+          />
+        </label>
+        <label>
+          <input
+            type="file"
+            accept="image/jpg,image/png,image/webp"
+            onChange={(event) => setProjectImage(event.target.files[0] ?? null)}
           />
         </label>
         <label>
