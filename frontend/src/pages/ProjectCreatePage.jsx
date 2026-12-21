@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { createProject } from "../api/project";
+import { createProject, uploadProjectImage } from "../api/project";
 
 export default function ProjectCreatePage() {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ export default function ProjectCreatePage() {
     setErrorMessage("");
 
     try {
-      await createProject({
+      const createdProject = await createProject({
         project_name: projectName,
         materials: materials,
         needle_type: needleType,
@@ -26,6 +26,11 @@ export default function ProjectCreatePage() {
         status: status,
         notes: notes,
       });
+
+      if (projectImage) {
+        await uploadProjectImage(createdProject.project_id, projectImage);
+      }
+
       navigate("/project");
     } catch (error) {
       console.error("作品登録エラー：", error);
