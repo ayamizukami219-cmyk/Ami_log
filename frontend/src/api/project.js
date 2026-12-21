@@ -22,3 +22,8 @@ export function uploadProjectImage(projectId, file) {
 
   return apiPostMultipart(`/api/project/${projectId}/image`, formData);
 }
+
+// 登録済みの作品情報を更新する
+export function updateProject(projectId, form) {
+  return apiPutJson(`/api/project/${projectId}`, form);
+}
