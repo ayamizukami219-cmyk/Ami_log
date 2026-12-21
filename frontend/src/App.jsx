@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router";
 import LoginPage from "./pages/LoginPage.jsx";
 import MemberPage from "./pages/MemberPage.jsx";
 import ProjectListPage from "./pages/ProjectListPage.jsx";
+import ProjectCreatePage from "./pages/ProjectCreatePage.jsx";
 
 // App.jsx には「どの URL でどの画面を表示するか」だけを書く
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/member" element={<MemberPage />} />
       <Route path="/project" element={<ProjectListPage />} />
+      <Route path="/project/new" element={<ProjectCreatePage />} />
     </Routes>
   );
 }
