@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import logo from "../assets/Ami_log-logo.jpg";
 import { getProjects } from "../api/project.js";
 import Header from "../components/Header.jsx";
+import newButton from "../assets/Ami_log-NewButton.jpg";
 
 export default function ProjectListPage() {
   const navigate = useNavigate();
@@ -40,7 +41,9 @@ export default function ProjectListPage() {
           ))}
         </ul>
 
-        <button type="button">作品の追加</button>
+        <button type="button" className="image-button">
+          <img src={newButton} alt="New project" />
+        </button>
       </main>
     </>
   );
