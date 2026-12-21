@@ -37,7 +37,14 @@ export default function ProjectListPage() {
         {errorMessage && <p className="error">{errorMessage}</p>}
         <ul>
           {projects.map((project) => (
-            <li key={project.project_id}>{project.project_name}</li>
+            <li key={project.project_id}>
+              <button
+                type="button"
+                onClick={() => navigate(`/project/${project.project_id}`)}
+              >
+                {project.project_name}
+              </button>
+            </li>
           ))}
         </ul>
 
