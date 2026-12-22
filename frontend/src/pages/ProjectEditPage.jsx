@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
 import Header from "../components/Header.jsx";
-import { getProject, updateProject } from "../api/project.js";
+import {
+  getProject,
+  updateProject,
+  uploadProjectImage,
+} from "../api/project.js";
 
 export default function ProjectEditPage() {
   const navigate = useNavigate();
@@ -52,6 +56,10 @@ export default function ProjectEditPage() {
         notes: notes,
       });
 
+      if (projectImage) {
+        await uploadProjectImage(projectId, projectImage);
+      }
+
       navigate(`/project/${projectId}`);
     } catch (error) {
       console.error("更新エラー：", error);
@@ -72,7 +80,7 @@ export default function ProjectEditPage() {
     <>
       <Header />
       <main className="container">
-        <h2>new</h2>
+        <h2>Edit</h2>
         <form onSubmit={handleSubmit}>
           <label>
             作品名
