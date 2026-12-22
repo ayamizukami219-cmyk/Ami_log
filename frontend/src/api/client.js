@@ -102,3 +102,18 @@ export async function apiPutJson(path, data) {
 
   return handleResponse(response);
 }
+
+//DELETE （登録済みの作品の削除）
+export async function apiDelete(path) {
+  if (!getCsrfToken()) {
+    await fetch("/api/auth/status");
+  }
+  const headers = {};
+  headers[CSRF_HEADER_NAME] = getCsrfToken();
+
+  const response = await fetch(path, {
+    method: "DELETE",
+    headers,
+  });
+  return handleResponse(response);
+}

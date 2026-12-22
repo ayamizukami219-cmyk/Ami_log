@@ -1,4 +1,10 @@
-import { apiGet, apiPostJson, apiPostMultipart, apiPutJson } from "./client.js";
+import {
+  apiGet,
+  apiPostJson,
+  apiPostMultipart,
+  apiPutJson,
+  apiDelete,
+} from "./client.js";
 
 // ログイン中の会員の作品一覧の情報を取得する
 export function getProjects() {
@@ -26,4 +32,9 @@ export function uploadProjectImage(projectId, file) {
 // 登録済みの作品情報を更新する
 export function updateProject(projectId, form) {
   return apiPutJson(`/api/project/${projectId}`, form);
+}
+
+//登録済みの作品の削除をする
+export function deleteProject(projectId) {
+  return apiDelete(`/api/project/${projectId}`);
 }
