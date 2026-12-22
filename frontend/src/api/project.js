@@ -1,4 +1,4 @@
-import { apiGet, apiPostJson, apiPostMultipart } from "./client.js";
+import { apiGet, apiPostJson, apiPostMultipart, apiPutJson } from "./client.js";
 
 // ログイン中の会員の作品一覧の情報を取得する
 export function getProjects() {

@@ -84,3 +84,21 @@ export async function apiPostMultipart(path, formData) {
 export function apiPostJson(path, data) {
   return post(path, "application/json", JSON.stringify(data));
 }
+// JSON 形式で PUT する（登録済みの作品情報を更新する）。
+export async function apiPutJson(path, data) {
+  if (!getCsrfToken()) {
+    await fetch("/api/auth/status");
+  }
+
+  const headers = {};
+  headers["Content-Type"] = "application/json";
+  headers[CSRF_HEADER_NAME] = getCsrfToken();
+
+  const response = await fetch(path, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(data),
+  });
+
+  return handleResponse(response);
+}
