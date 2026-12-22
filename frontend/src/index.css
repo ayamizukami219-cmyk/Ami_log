@@ -1,4 +1,6 @@
-/* 見た目は最小限です（このサンプルの主題ではないため） */
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: sans-serif;
@@ -56,13 +58,74 @@ form input {
   object-fit: cover;
 }
 
-.image-button{
+.image-button {
+  display: block;
   border: none;
-  padding:0;
+  padding: 0;
   cursor: pointer;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .new-button-image {
+  display: block;
   height: 80px;
   width: auto;
+}
+
+.main-logo {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin: 0 auto;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  margin-bottom: 30px;
+}
+
+.project-image {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+.project-list-item {
+  margin: 0;
+}
+
+.project-card {
+  width: 100%;
+  padding: 12px;
+  background-color: #fff;
+  border: 1px solid #ded8d2;
+  border-radius: 10px;
+  color: #514b48;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.project-card .project-image {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 10px;
 }

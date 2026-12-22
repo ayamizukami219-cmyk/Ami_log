@@ -31,15 +31,16 @@ export default function ProjectListPage() {
       <Header loginId={loginId} />
       <main className="container">
         <h1>
-          <img src={logo} alt="Ami_log" />
+          <img src={logo} alt="Ami_log" className="main-logo" />
         </h1>
 
         {errorMessage && <p className="error">{errorMessage}</p>}
-        <ul>
+        <ul className="project-list">
           {projects.map((project) => (
-            <li key={project.project_id}>
+            <li key={project.project_id} className="project-list-item">
               <button
                 type="button"
+                className="project-card"
                 onClick={() => navigate(`/project/${project.project_id}`)}
               >
                 <>
