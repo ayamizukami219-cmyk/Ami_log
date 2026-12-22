@@ -46,27 +46,36 @@ export default function ProjectDetailPage() {
   return (
     <>
       <Header />
-      <main className="container">
+      <main className="container detail-page">
         {errorMessage && <p className="error">{errorMessage}</p>}
         {project && (
-          <h3>
+          <h3 className="detail-title">
             {project.project_name}({project.status})
           </h3>
         )}
         {project && project.project_image && (
-          <img src={project.project_image} alt={project.project_name} />
+          <img
+            src={project.project_image}
+            alt={project.project_name}
+            className="detail-image"
+          />
         )}
         {project && (
-          <>
+          <div className="detail-info">
             <p>使用毛糸/色番/ロット/編み方など：{project.materials}</p>
             <p>針の種類：{project.needle_type}</p>
             <p>使用号数：{project.needle_size}</p>
             <p>memo:{project.notes}</p>
-            <button onClick={() => navigate(`/project/${projectId}/edit`)}>
+            <button
+              className="edit-button"
+              onClick={() => navigate(`/project/${projectId}/edit`)}
+            >
               Edit
             </button>
-            <button onClick={handleDelete}>DELETE</button>
-          </>
+            <button className="delete-button" onClick={handleDelete}>
+              DELETE
+            </button>
+          </div>
         )}
       </main>
     </>
