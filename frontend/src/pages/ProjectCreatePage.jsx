@@ -132,7 +132,7 @@ export default function ProjectCreatePage() {
           />
         </label>
         {errorMessage && <p className="error">{errorMessage}</p>}
-        <button type="submit">作品を登録する</button>
+        <button type="submit">登録</button>
       </form>
     </main>
   );
