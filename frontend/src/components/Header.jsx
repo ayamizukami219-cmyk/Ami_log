@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router";
 import { logout } from "../api/auth.js";
 
 // ログイン後の画面の上部に表示するヘッダー
-export default function Header({ loginId }) {
+export default function Header() {
   const navigate = useNavigate();
 
   async function handleLogout() {
@@ -21,7 +21,6 @@ export default function Header({ loginId }) {
       <Link to="/project" className="header-title">
         Ami_log
       </Link>
-      <span className="header-user">{loginId} さん</span>
       <button type="button" onClick={handleLogout}>
         ログアウト
       </button>
