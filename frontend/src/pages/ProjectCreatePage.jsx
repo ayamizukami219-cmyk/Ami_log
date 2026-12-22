@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import Header from "../components/Header";
 import { createProject, uploadProjectImage } from "../api/project";
 
 export default function ProjectCreatePage() {
@@ -48,92 +49,97 @@ export default function ProjectCreatePage() {
   }
 
   return (
-    <main className="container">
-      <h2>new</h2>
-      <form onSubmit={handleSubmit}>
-        <label>
-          作品名
-          <input
-            type="Text"
-            value={projectName}
-            onChange={(event) => setProjectName(event.target.value)}
-            required
-            maxLength={20}
-          />
-        </label>
-        <label>
-          <input
-            type="file"
-            accept="image/jpg,image/png,image/webp"
-            onChange={(event) => setProjectImage(event.target.files[0] ?? null)}
-          />
-        </label>
-        <label>
-          使用毛糸/色番/ロット/編み方など
-          <input
-            value={materials}
-            onChange={(event) => setMaterials(event.target.value)}
-            maxLength={50}
-          ></input>
-        </label>
-        <label>
-          使用針
-          <select
-            value={needleType}
-            onChange={(event) => setNeedleType(event.target.value)}
-          >
-            <option value="">選択してください</option>
-            <option value="かぎ針">かぎ針</option>
-            <option value="棒針">棒針</option>
-            <option value="レース">レース針</option>
-            <option value="輪針">輪針</option>
-          </select>
-        </label>
-        <label>
-          使用サイズ
-          <select
-            value={needleSize}
-            onChange={(event) => setNeedleSize(event.target.value)}
-          >
-            <option value="">選択してください</option>
-            <option value="1">1号</option>
-            <option value="2">2号</option>
-            <option value="3">3号</option>
-            <option value="4">4号</option>
-            <option value="5">5号</option>
-            <option value="6">6号</option>
-            <option value="7">7号</option>
-            <option value="8">8号</option>
-            <option value="9">9号</option>
-            <option value="10">10号</option>
-            <option value="11">11号</option>
-            <option value="12">12号</option>
-            <option value="13">13号</option>
-            <option value="14">14号</option>
-            <option value="15">15号</option>
-          </select>
-        </label>
-        <label>
-          ステータス
-          <select
-            value={status}
-            onChange={(event) => setStatus(event.target.value)}
-          >
-            <option value="作成中">作成中…</option>
-            <option value="完成">完成</option>
-          </select>
-        </label>
-        <label>
-          memo
-          <textarea
-            value={notes}
-            onChange={(event) => setNotes(event.target.value)}
-            maxLength={300}
-          />
-        </label>
-        {errorMessage && <p className="error">{errorMessage}</p>}
-        <button type="submit">登録</button>
-      </form>
-    </main>
+    <>
+      <Header />
+      <main className="container">
+        <h2>new</h2>
+        <form onSubmit={handleSubmit}>
+          <label>
+            作品名
+            <input
+              type="Text"
+              value={projectName}
+              onChange={(event) => setProjectName(event.target.value)}
+              required
+              maxLength={20}
+            />
+          </label>
+          <label>
+            <input
+              type="file"
+              accept="image/jpg,image/png,image/webp"
+              onChange={(event) =>
+                setProjectImage(event.target.files[0] ?? null)
+              }
+            />
+          </label>
+          <label>
+            使用毛糸/色番/ロット/編み方など
+            <input
+              value={materials}
+              onChange={(event) => setMaterials(event.target.value)}
+              maxLength={50}
+            ></input>
+          </label>
+          <label>
+            使用針
+            <select
+              value={needleType}
+              onChange={(event) => setNeedleType(event.target.value)}
+            >
+              <option value="">選択してください</option>
+              <option value="かぎ針">かぎ針</option>
+              <option value="棒針">棒針</option>
+              <option value="レース">レース針</option>
+              <option value="輪針">輪針</option>
+            </select>
+          </label>
+          <label>
+            使用サイズ
+            <select
+              value={needleSize}
+              onChange={(event) => setNeedleSize(event.target.value)}
+            >
+              <option value="">選択してください</option>
+              <option value="1">1号</option>
+              <option value="2">2号</option>
+              <option value="3">3号</option>
+              <option value="4">4号</option>
+              <option value="5">5号</option>
+              <option value="6">6号</option>
+              <option value="7">7号</option>
+              <option value="8">8号</option>
+              <option value="9">9号</option>
+              <option value="10">10号</option>
+              <option value="11">11号</option>
+              <option value="12">12号</option>
+              <option value="13">13号</option>
+              <option value="14">14号</option>
+              <option value="15">15号</option>
+            </select>
+          </label>
+          <label>
+            ステータス
+            <select
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+            >
+              <option value="作成中">作成中…</option>
+              <option value="完成">完成</option>
+            </select>
+          </label>
+          <label>
+            memo
+            <textarea
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+              maxLength={300}
+            />
+          </label>
+          {errorMessage && <p className="error">{errorMessage}</p>}
+          <button type="submit">登録</button>
+        </form>
+      </main>
+    </>
   );
 }
