@@ -21,10 +21,6 @@ body {
   text-decoration: none;
 }
 
-.header-user {
-  margin-left: auto;
-}
-
 .container {
   width: 100%;
   max-width: 480px;
