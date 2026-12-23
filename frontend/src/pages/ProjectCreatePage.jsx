@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import Header from "../components/Header";
 import { createProject, uploadProjectImage } from "../api/project";
+import backButton from "../assets/Ami-log-back-button.jpg";
 
 export default function ProjectCreatePage() {
   const navigate = useNavigate();
@@ -139,6 +140,17 @@ export default function ProjectCreatePage() {
           {errorMessage && <p className="error">{errorMessage}</p>}
           <button type="submit">登録</button>
         </form>
+        <button
+          type="button"
+          className="image-button"
+          onClick={() => navigate("/project")}
+        >
+          <img
+            src={backButton}
+            alt="一覧に戻る"
+            className="back-button-image"
+          />
+        </button>
       </main>
     </>
   );

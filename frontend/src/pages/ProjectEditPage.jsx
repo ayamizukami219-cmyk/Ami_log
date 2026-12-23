@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
 import Header from "../components/Header.jsx";
+import backButton from "../assets/Ami-log-back-button.jpg";
 import {
   getProject,
   updateProject,
@@ -167,6 +168,17 @@ export default function ProjectEditPage() {
           {errorMessage && <p className="error">{errorMessage}</p>}
           <button type="submit">編集</button>
         </form>
+        <button
+          type="button"
+          className="image-button"
+          onClick={() => navigate("/project")}
+        >
+          <img
+            src={backButton}
+            alt="一覧に戻る"
+            className="back-button-image"
+          />
+        </button>
       </main>
     </>
   );

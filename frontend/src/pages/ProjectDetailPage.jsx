@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import Header from "../components/Header";
 import { getProject, deleteProject } from "../api/project.js";
+import backButton from "../assets/Ami-log-back-button.jpg";
 
 export default function ProjectDetailPage() {
   const navigate = useNavigate();
@@ -77,6 +78,17 @@ export default function ProjectDetailPage() {
             </button>
           </div>
         )}
+        <button
+          type="button"
+          className="image-button"
+          onClick={() => navigate("/project")}
+        >
+          <img
+            src={backButton}
+            alt="一覧に戻る"
+            className="back-button-image"
+          />
+        </button>
       </main>
     </>
   );
